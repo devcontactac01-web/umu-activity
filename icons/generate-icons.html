@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>アイコン生成</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 5px; }
+        .download-links { margin-top: 20px; }
+        .download-links a { display: inline-block; margin: 5px; padding: 10px 20px; background: #2196F3; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>PWAアイコン生成</h1>
+    <p>下のリンクをクリックして各サイズのアイコンをダウンロードしてください</p>
+
+    <div id="canvases"></div>
+    <div id="links" class="download-links"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const canvasContainer = document.getElementById('canvases');
+        const linksContainer = document.getElementById('links');
+
+        function drawIcon(ctx, size) {
+            // 背景
+            ctx.fillStyle = '#2196F3';
+            const radius = size * 0.125;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+
+            // "U" の文字
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('U', size * 0.5, size * 0.45);
+
+            // 緑のチェックマーク円
+            const circleX = size * 0.74;
+            const circleY = size * 0.74;
+            const circleR = size * 0.16;
+
+            ctx.fillStyle = '#4CAF50';
+            ctx.beginPath();
+            ctx.arc(circleX, circleY, circleR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // チェックマーク
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.04;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(circleX - circleR * 0.5, circleY);
+            ctx.lineTo(circleX - circleR * 0.1, circleY + circleR * 0.4);
+            ctx.lineTo(circleX + circleR * 0.5, circleY - circleR * 0.4);
+            ctx.stroke();
+        }
+
+        sizes.forEach(size => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            drawIcon(ctx, size);
+
+            canvasContainer.appendChild(canvas);
+
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = `icon-${size}.png`;
+            link.textContent = `icon-${size}.png`;
+            linksContainer.appendChild(link);
+        });
+    </script>
+</body>
+</html>
